@@ -1,0 +1,46 @@
+# Gemini AI (Required for real Gemini TTS, Dialect Converter, and Live Voice)
+GEMINI_API_KEY=
+
+# Application Security & Sessions
+SESSION_SECRET=replace-with-strong-32-char-random-secret
+APP_URL=http://localhost:3000
+
+# Optional Database (PostgreSQL / Prisma for production deployment)
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sawtna?schema=public
+
+# Optional External TTS Providers (Server-side only)
+TTS_DEFAULT_PROVIDER=gemini
+ELEVENLABS_API_KEY=
+AZURE_SPEECH_KEY=
+AZURE_SPEECH_REGION=
+GOOGLE_CLOUD_TTS_KEY=
+OPENAI_TTS_API_KEY=
+CUSTOM_SUDANESE_TTS_ENDPOINT=
+
+# Optional Self-Hosted Open-Source TTS Endpoints (Server-side only)
+SILMA_TTS_ENDPOINT=
+CHATTERBOX_TTS_ENDPOINT=
+QWEN3_TTS_ENDPOINT=
+KOKORO_TTS_ENDPOINT=
+HABIBI_TTS_ENDPOINT=
+NILE_TTS_ENDPOINT=
+# Optional Free-Tier Cloud Whisper STT (Groq)
+GROQ_API_KEY=
+
+# Optional Payments (Stripe)
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+STRIPE_PUBLISHABLE_KEY=
+
+# Optional Storage (Cloudflare R2 / S3)
+STORAGE_BUCKET=
+STORAGE_ENDPOINT=
+STORAGE_ACCESS_KEY=
+STORAGE_SECRET_KEY=
+
+# Optional Admin Support Ticket Alerts (Telegram Bot, server-side only)
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+
+# Optional Audio Watermark Tag File (WAV/MP3, server-side only)
+WATERMARK_FILE=assets/watermark.wav
