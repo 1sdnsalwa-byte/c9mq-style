@@ -57,8 +57,8 @@ const FAQ_ITEMS = [
   {
     qAr: 'كم سعر التوصيل؟',
     qEn: 'How much does delivery cost?',
-    aAr: 'السعر حسب المنطقة، تواصل معنا عبر واتساب أو سجّل متجرك وسنشاركك التسعيرة المناسبة لمناطق شحنك.',
-    aEn: 'Rates depend on the delivery zone. Contact us on WhatsApp or register your store to receive tailored pricing for your routes.',
+    aAr: 'التوصيل داخل الإمارات 25 درهم، والمناطق الغربية 45 درهم، وعُمان 60 درهم، ودول مجلس التعاون الخليجي 75 درهم. سجّل متجرك مع الأستاذ محمود صابر عبر واتساب.',
+    aEn: 'AED 25 within the UAE, AED 45 western regions, AED 60 Oman, AED 75 GCC countries. Register your store with Mr. Mahmoud Saber on WhatsApp.',
   },
   {
     qAr: 'هل تغطون جميع الإمارات السبع؟',
@@ -456,7 +456,7 @@ export function PublicSite({
                 <tbody className="divide-y divide-[#ECEAE4] dark:divide-[#20242E]">
                   {(customRates.length > 0
                     ? customRates
-                    : DEFAULT_DELIVERY_ZONES.map((z) => ({ ...z, baseAed: null, vatPct: 5, totalAed: null }))
+                    : DEFAULT_DELIVERY_ZONES.map((z) => ({ ...z, baseAed: null, vatPct: 5, totalAed: z.defaultRateAed ?? null }))
                   ).map((z) => (
                     <tr key={z.id} className="bg-white dark:bg-[#14171E]">
                       <td className="px-4 py-3.5 font-bold text-[#111318] dark:text-white">

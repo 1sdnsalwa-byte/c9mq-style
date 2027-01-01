@@ -10,7 +10,7 @@ export const BRAND_CONFIG = {
   nameEn: 'Fast Delivery',
   headlineAr: 'توصيل سريع لكل الإمارات',
   headlineEn: 'Fast Delivery Across All Emirates',
-  subheadlineAr: 'شريك توصيل موثوق للمتاجر الإلكترونية والأنشطة التجارية في جميع إمارات الدولة السبع.',
+  subheadlineAr: 'مكانك لخدمات التوصيل — شريك توصيل موثوق للمتاجر الإلكترونية في جميع إمارات الدولة السبع ودول مجلس التعاون. سجّل متجرك مع الأستاذ محمود صابر: التوصيل داخل الإمارات 25 درهم، والمناطق الغربية 45 درهم، وفلوس الدفع عند الاستلام توصلك ثاني يوم تحويلاً أو نقداً.',
   subheadlineEn: 'Reliable delivery partner for e-commerce stores and businesses across all seven UAE emirates.',
   workspaceSubAr: 'منظومة إدارة التجار والتوصيل',
   workspaceSubEn: 'Merchant & Delivery Workspace',
@@ -23,8 +23,8 @@ export const BRAND_CONFIG = {
   phoneDisplay: '+971568273767',
   phoneTel: '+971568273767',
   // Pricing copy when no custom zone rates are published from the dashboard
-  pricingContactAr: 'السعر حسب المنطقة، تواصل معنا',
-  pricingContactEn: 'Rate depends on zone — contact us',
+  pricingContactAr: 'داخل الإمارات 25 درهم — المناطق الغربية 45 درهم',
+  pricingContactEn: 'AED 25 within the UAE — AED 45 western regions',
   // Domain-neutral placeholder email domain for UI examples
   exampleEmailDomain: 'example.ae',
   // Palette: deep charcoal, crisp white, refined metallic gold
@@ -55,6 +55,7 @@ export interface DeliveryZoneDefinition {
   scheduleEn: string;
   areasEn: string[];
   areasAr: string[];
+  defaultRateAed?: number;
 }
 
 export interface DeliveryZoneRate extends DeliveryZoneDefinition {
@@ -68,6 +69,7 @@ export interface DeliveryZoneRate extends DeliveryZoneDefinition {
 export const DEFAULT_DELIVERY_ZONES: readonly DeliveryZoneDefinition[] = [
   {
     id: 'main-cities',
+    defaultRateAed: 25,
     titleAr: 'المدن الرئيسية ومدينة العين',
     titleEn: 'Main UAE Cities & Al Ain',
     scheduleAr: 'حسب التنسيق اليومي',
@@ -77,6 +79,7 @@ export const DEFAULT_DELIVERY_ZONES: readonly DeliveryZoneDefinition[] = [
   },
   {
     id: 'east-mountain-central',
+    defaultRateAed: 25,
     titleAr: 'المناطق الشرقية والجبلية والوسطى',
     titleEn: 'East Coast, Mountain & Central Zones',
     scheduleAr: 'حسب جدول الرحلات',
@@ -86,6 +89,7 @@ export const DEFAULT_DELIVERY_ZONES: readonly DeliveryZoneDefinition[] = [
   },
   {
     id: 'al-ain-line',
+    defaultRateAed: 25,
     titleAr: 'خط العين والمناطق المجاورة',
     titleEn: 'Al-Ain Line & Surrounding Areas',
     scheduleAr: 'حسب جدول الرحلات',
@@ -95,6 +99,7 @@ export const DEFAULT_DELIVERY_ZONES: readonly DeliveryZoneDefinition[] = [
   },
   {
     id: 'western-region',
+    defaultRateAed: 45,
     titleAr: 'المناطق الغربية والنائية',
     titleEn: 'Western & Remote Areas',
     scheduleAr: 'حسب جدول الرحلات',
