@@ -115,6 +115,10 @@ export function PublicSite({
   const [success, setSuccess] = useState<{ referenceCode: string; message: string; waUrl: string } | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [customRates, setCustomRates] = useState<DeliveryZoneRate[]>([]);
+  const [calcZone, setCalcZone] = useState('uae');
+  const [calcOrders, setCalcOrders] = useState(10);
+  const calcRates: Record<string, number> = { uae: 25, western: 45, oman: 60, gcc: 75 };
+  const calcTotal = (calcRates[calcZone] ?? 25) * Math.max(1, calcOrders || 1);
 
   const directWaUrl = buildWhatsappUrl(isAr ? BRAND_CONFIG.whatsappMessageAr : BRAND_CONFIG.whatsappMessageEn);
 
@@ -481,6 +485,32 @@ export function PublicSite({
       </section>
 
       {/* Merchant Registration Form */}
+
+      <section id="calculator" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="rounded-3xl border border-[#E5E2DA] bg-white p-6 shadow-sm dark:border-[#242833] dark:bg-[#14171E] sm:p-8">
+          <h2 className="text-2xl font-black text-[#111318] dark:text-white">{isAr ? 'حاسبة سعر التوصيل' : 'Delivery Rate Calculator'}</h2>
+          <p className="mt-2 text-sm text-[#565D6A] dark:text-[#A9B1C0]">{isAr ? 'احسب تكلفة طلباتك فوراً بالأسعار المعلنة، وتوجد عروض خاصة كلما زاد عدد طلباتك.' : 'Estimate your delivery cost instantly at published rates, with special volume offers as your orders grow.'}</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <label className="text-sm font-bold">{isAr ? 'منطقة التوصيل' : 'Delivery zone'}
+              <select value={calcZone} onChange={(e) => setCalcZone(e.target.value)} className="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-transparent px-3 py-3 dark:border-[#242833]">
+                <option value="uae">{isAr ? 'داخل الإمارات — 25 درهم' : 'Within UAE — AED 25'}</option>
+                <option value="western">{isAr ? 'المناطق الغربية — 45 درهم' : 'Western regions — AED 45'}</option>
+                <option value="oman">{isAr ? 'عُمان — 60 درهم' : 'Oman — AED 60'}</option>
+                <option value="gcc">{isAr ? 'دول مجلس التعاون — 75 درهم' : 'GCC countries — AED 75'}</option>
+              </select>
+            </label>
+            <label className="text-sm font-bold">{isAr ? 'عدد الطلبات' : 'Number of orders'}
+              <input type="number" min={1} value={calcOrders} onChange={(e) => setCalcOrders(Number(e.target.value))} className="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-transparent px-3 py-3 dark:border-[#242833]" />
+            </label>
+            <div className="rounded-2xl bg-[#111318] p-4 text-white dark:bg-[#C8A24A] dark:text-[#111318]">
+              <div className="text-xs font-bold opacity-80">{isAr ? 'التكلفة التقديرية' : 'Estimated cost'}</div>
+              <div className="mt-1 text-3xl font-black">{calcTotal} {isAr ? 'درهم' : 'AED'}</div>
+              <a href={directWaUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-bold underline">{isAr ? 'اطلب عرض الكمية عبر واتساب' : 'Ask for volume offer on WhatsApp'}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="register" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="fdl-reveal grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
