@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-en: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
+    --font-num: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --brand-charcoal: #111318;
+    --brand-gold: #C8A24A;
+    --brand-gold-light: #DFBE70;
+    --brand-gold-dark: #9A7828;
+    --brand-wa: #1FA855;
+    --surface-canvas: #F7F7F5;
+    --surface-card: #FFFFFF;
+    --border-hairline: #E5E2DA;
+  }
+
+  .dark {
+    --surface-canvas: #0E1014;
+    --surface-card: #161920;
+    --border-hairline: #242833;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-en);
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-ar);
+  }
+
+  .font-num {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Scroll-reveal (lightweight CSS transform + opacity) */
+.fdl-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fdl-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Sporty Red Delivery Car Animations */
+@keyframes fdlCarEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-320px, 0, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fdlCarCruise {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes fdlWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fdlRoadScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-184px, 0, 0);
+  }
+}
+
+@keyframes fdlSpeedStreak {
+  0% {
+    transform: translate3d(120px, 0, 0) scaleX(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-320px, 0, 0) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+.fdl-car-enter {
+  will-change: transform, opacity;
+  animation: fdlCarEnter 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fdl-car-cruise {
+  will-change: transform;
+  animation: fdlCarCruise 1.8s ease-in-out 1.15s infinite;
+}
+
+.fdl-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+  animation: fdlWheelSpin 0.65s linear infinite;
+}
+
+.fdl-road-dashes {
+  will-change: transform;
+  animation: fdlRoadScroll 0.85s linear infinite;
+}
+
+.fdl-speed-line {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, rgba(223, 190, 112, 0.85), rgba(255, 255, 255, 0.4), transparent);
+  will-change: transform, opacity;
+  animation: fdlSpeedStreak 1.5s linear infinite;
+}
+
+/* Animated 7-Emirates Map */
+@keyframes fdlRouteDash {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes fdlMapPulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.55;
+  }
+}
+
+.fdl-map-route-active {
+  animation: fdlRouteDash 1.8s linear infinite;
+}
+
+.fdl-map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fdlMapPulse 2.4s ease-in-out infinite;
+}
+
+/* Subtle ambient background (optional inside login/workspace) */
+@keyframes c9mqDriveLtr {
+  0% {
+    transform: translate3d(-140px, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 140px), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes c9mqDriveRtl {
+  0% {
+    transform: translate3d(calc(100vw + 140px), 0, 0) scaleX(-1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-140px, 0, 0) scaleX(-1);
+    opacity: 0;
+  }
+}
+
+@keyframes c9mqFloatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes c9mqBubbleDrift {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.92);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-16px, -68vh, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+.c9mq-route-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 162, 74, 0.22), transparent);
+}
+
+.dark .c9mq-route-line {
+  background: linear-gradient(90deg, transparent, rgba(223, 190, 112, 0.16), transparent);
+}
+
+.c9mq-route-line-dashed {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(200, 162, 74, 0.18) 0 12px,
+    transparent 12px 28px
+  );
+}
+
+.dark .c9mq-route-line-dashed {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(223, 190, 112, 0.14) 0 12px,
+    transparent 12px 28px
+  );
+}
+
+.c9mq-vehicle-ltr {
+  position: absolute;
+  left: 0;
+  will-change: transform;
+  animation: c9mqDriveLtr 24s linear infinite;
+}
+
+.c9mq-vehicle-rtl {
+  position: absolute;
+  left: 0;
+  will-change: transform;
+  animation: c9mqDriveRtl 28s linear infinite;
+}
+
+.c9mq-float-item {
+  position: absolute;
+  will-change: transform;
+  animation: c9mqFloatGentle 12s ease-in-out infinite;
+}
+
+.c9mq-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(200, 162, 74, 0.2);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(200, 162, 74, 0.05));
+  will-change: transform, opacity;
+  animation: c9mqBubbleDrift 22s ease-in infinite;
+}
+
+.dark .c9mq-bubble {
+  border-color: rgba(223, 190, 112, 0.18);
+  background: radial-gradient(circle at 30% 30%, rgba(223, 190, 112, 0.14), rgba(14, 16, 20, 0.05));
+}
+
+.c9mq-ambient-backdrop.c9mq-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fdl-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .fdl-car-enter,
+  .fdl-car-cruise,
+  .fdl-wheel-spin,
+  .fdl-road-dashes,
+  .fdl-speed-line,
+  .fdl-map-route-active,
+  .fdl-map-pulse,
+  .c9mq-vehicle-ltr,
+  .c9mq-vehicle-rtl,
+  .c9mq-float-item,
+  .c9mq-bubble,
+  .c9mq-ambient-backdrop * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .c9mq-ambient-backdrop {
+    display: none !important;
+    visibility: hidden !important;
+    animation: none !important;
+  }
+}

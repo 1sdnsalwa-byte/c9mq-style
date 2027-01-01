@@ -1,0 +1,6 @@
+{
+  "name": "Itejahat Delivery & Financial Control",
+  "description": "Phase 1 enterprise accounting engine, PostgreSQL/Drizzle schema, October 2026 reconciliation verifier, and downloadable Phase 1 engineering artifacts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

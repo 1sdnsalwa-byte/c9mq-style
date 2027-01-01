@@ -1,0 +1,118 @@
+/**
+ * Single source of truth for brand identity, contact numbers, theme accents,
+ * and default delivery zone definitions.
+ * Change your company name, phone numbers, or WhatsApp message here and the
+ * entire public site, dashboard, templates, and emails update automatically.
+ */
+
+export const BRAND_CONFIG = {
+  nameAr: 'توصيل سريع',
+  nameEn: 'Fast Delivery',
+  headlineAr: 'توصيل سريع لكل الإمارات',
+  headlineEn: 'Fast Delivery Across All Emirates',
+  subheadlineAr: 'شريك توصيل موثوق للمتاجر الإلكترونية والأنشطة التجارية في جميع إمارات الدولة السبع.',
+  subheadlineEn: 'Reliable delivery partner for e-commerce stores and businesses across all seven UAE emirates.',
+  workspaceSubAr: 'منظومة إدارة التجار والتوصيل',
+  workspaceSubEn: 'Merchant & Delivery Workspace',
+  referencePrefix: 'FDL',
+  // Primary contact numbers (change once here)
+  whatsappDisplay: '+971569271366',
+  whatsappDigits: '971569271366',
+  whatsappMessageAr: 'السلام عليكم، أريد تسجيل متجري',
+  whatsappMessageEn: 'Hello, I would like to register my store',
+  phoneDisplay: '+971568273767',
+  phoneTel: '+971568273767',
+  // Pricing copy when no custom zone rates are published from the dashboard
+  pricingContactAr: 'السعر حسب المنطقة، تواصل معنا',
+  pricingContactEn: 'Rate depends on zone — contact us',
+  // Domain-neutral placeholder email domain for UI examples
+  exampleEmailDomain: 'example.ae',
+  // Palette: deep charcoal, crisp white, refined metallic gold
+  colors: {
+    charcoal: '#111318',
+    charcoalSurface: '#181B22',
+    charcoalMuted: '#242934',
+    white: '#FFFFFF',
+    canvasLight: '#F7F7F5',
+    gold: '#C8A24A',
+    goldLight: '#DFBE70',
+    goldDark: '#9A7828',
+    whatsapp: '#1FA855',
+    carRed: '#C81D25',
+  },
+} as const;
+
+export function buildWhatsappUrl(message?: string): string {
+  const text = (message ?? BRAND_CONFIG.whatsappMessageAr).trim();
+  return `https://wa.me/${BRAND_CONFIG.whatsappDigits}?text=${encodeURIComponent(text)}`;
+}
+
+export interface DeliveryZoneDefinition {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  scheduleAr: string;
+  scheduleEn: string;
+  areasEn: string[];
+  areasAr: string[];
+}
+
+export interface DeliveryZoneRate extends DeliveryZoneDefinition {
+  baseAed: number | null;
+  vatPct: number;
+  totalAed: number | null;
+  customNoteAr?: string;
+  customNoteEn?: string;
+}
+
+export const DEFAULT_DELIVERY_ZONES: readonly DeliveryZoneDefinition[] = [
+  {
+    id: 'main-cities',
+    titleAr: 'المدن الرئيسية ومدينة العين',
+    titleEn: 'Main UAE Cities & Al Ain',
+    scheduleAr: 'حسب التنسيق اليومي',
+    scheduleEn: 'Daily by coordination',
+    areasEn: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah', 'Al Ain'],
+    areasAr: ['دبي', 'أبوظبي', 'الشارقة', 'عجمان', 'أم القيوين', 'رأس الخيمة', 'الفجيرة', 'العين'],
+  },
+  {
+    id: 'east-mountain-central',
+    titleAr: 'المناطق الشرقية والجبلية والوسطى',
+    titleEn: 'East Coast, Mountain & Central Zones',
+    scheduleAr: 'حسب جدول الرحلات',
+    scheduleEn: 'Per route schedule',
+    areasEn: ['Hatta', 'Masfut', 'Al Dhaid', 'Al Madam', 'Maliha', 'Manama', 'Siji', 'Wadi Al Helou'],
+    areasAr: ['حتا', 'مصفوت', 'الذيد', 'المدام', 'مليحة', 'المنامة', 'السيجي', 'وادي الحلو'],
+  },
+  {
+    id: 'al-ain-line',
+    titleAr: 'خط العين والمناطق المجاورة',
+    titleEn: 'Al-Ain Line & Surrounding Areas',
+    scheduleAr: 'حسب جدول الرحلات',
+    scheduleEn: 'Per route schedule',
+    areasEn: ['Sweihan', 'Al-Khaznah', 'Al-Khatm', 'Al Wagan', 'Al-Qu\'a', 'Nahil'],
+    areasAr: ['سويحان', 'الخزنة', 'الختم', 'الوقن', 'القوع', 'ناهل'],
+  },
+  {
+    id: 'western-region',
+    titleAr: 'المناطق الغربية والنائية',
+    titleEn: 'Western & Remote Areas',
+    scheduleAr: 'حسب جدول الرحلات',
+    scheduleEn: 'Per route schedule',
+    areasEn: ['Ruwais', 'Mirfa', 'Ghayathi', 'Beda Zayed', 'Liwa', 'Asselei'],
+    areasAr: ['الرويس', 'المرفأ', 'غياثي', 'بدع زايد', 'ليوة', 'السلع'],
+  },
+];
+
+export function formatZoneRateDisplay(
+  zone: Pick<DeliveryZoneRate, 'totalAed' | 'baseAed' | 'vatPct'>,
+  lang: 'ar' | 'en',
+): string {
+  if (zone.totalAed == null || !Number.isFinite(zone.totalAed)) {
+    return lang === 'ar' ? BRAND_CONFIG.pricingContactAr : BRAND_CONFIG.pricingContactEn;
+  }
+  const baseText = zone.baseAed != null ? ` (${zone.baseAed.toFixed(2)} + ${zone.vatPct}% VAT)` : '';
+  return lang === 'ar'
+    ? `${zone.totalAed.toFixed(2)} درهم${zone.baseAed != null ? ` (أساسي ${zone.baseAed.toFixed(2)} + ${zone.vatPct}% ضريبة)` : ''}`
+    : `AED ${zone.totalAed.toFixed(2)}${baseText}`;
+}
