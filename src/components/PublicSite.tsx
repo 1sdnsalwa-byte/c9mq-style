@@ -57,8 +57,8 @@ const FAQ_ITEMS = [
   {
     qAr: 'كم سعر التوصيل؟',
     qEn: 'How much does delivery cost?',
-    aAr: 'التوصيل داخل الإمارات 25 درهم، والمناطق الغربية 45 درهم، وعُمان 60 درهم، ودول مجلس التعاون الخليجي 75 درهم. سجّل متجرك مع الأستاذ محمود صابر عبر واتساب.',
-    aEn: 'AED 25 within the UAE, AED 45 western regions, AED 60 Oman, AED 75 GCC countries. Register your store with Mr. Mahmoud Saber on WhatsApp.',
+    aAr: 'التوصيل داخل الإمارات 25 درهم، والمناطق الغربية 45 درهم، وعُمان 60 درهم، ودول مجلس التعاون الخليجي 75 درهم. سجّل متجرك مع الأستاذ محمود صابر عبر واتساب. وتوجد عروض خاصة للمتاجر ذات الطلبات الكثيرة، فكلما زاد عدد طلباتك قلّ سعر التوصيل للطلب.',
+    aEn: 'AED 25 within the UAE, AED 45 western regions, AED 60 Oman, AED 75 GCC countries. Register your store with Mr. Mahmoud Saber on WhatsApp. Special volume offers are available: the more orders you ship, the lower your per-order rate.',
   },
   {
     qAr: 'هل تغطون جميع الإمارات السبع؟',
