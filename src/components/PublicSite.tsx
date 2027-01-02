@@ -243,31 +243,31 @@ export function PublicSite({
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] text-[#111318] transition-colors dark:bg-[#0E1014] dark:text-[#F4F3EF]">
+    <div className="min-h-screen bg-[#F7F7F5] text-[#0B2A5B] transition-colors dark:bg-[#0E1014] dark:text-[#F4F3EF]">
       {/* Clean 3-Zone Header */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E2DA] bg-white/95 backdrop-blur-md dark:border-[#242833] dark:bg-[#111318]/95">
+      <header className="sticky top-0 z-40 border-b border-[#E5E2DA] bg-white/95 backdrop-blur-md dark:border-[#242833] dark:bg-[#0B2A5B]/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
           <a
             href="#top"
-            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A]"
+            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
           >
             <BrandLogo size={34} />
-            <span className="text-base font-extrabold tracking-tight text-[#111318] dark:text-white">
+            <span className="text-base font-extrabold tracking-tight text-[#0B2A5B] dark:text-white">
               {isAr ? BRAND_CONFIG.nameAr : BRAND_CONFIG.nameEn}
             </span>
           </a>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-[#474D59] dark:text-[#B9BFCC] md:flex">
-            <a href="#steps" className="whitespace-nowrap transition-colors hover:text-[#111318] dark:hover:text-[#DFBE70]">
+            <a href="#steps" className="whitespace-nowrap transition-colors hover:text-[#0B2A5B] dark:hover:text-[#4DA3FF]">
               {isAr ? 'كيف تبدأ' : 'How it works'}
             </a>
-            <a href="#coverage" className="whitespace-nowrap transition-colors hover:text-[#111318] dark:hover:text-[#DFBE70]">
+            <a href="#coverage" className="whitespace-nowrap transition-colors hover:text-[#0B2A5B] dark:hover:text-[#4DA3FF]">
               {isAr ? 'التغطية' : 'Coverage'}
             </a>
-            <a href="#register" className="whitespace-nowrap transition-colors hover:text-[#111318] dark:hover:text-[#DFBE70]">
+            <a href="#register" className="whitespace-nowrap transition-colors hover:text-[#0B2A5B] dark:hover:text-[#4DA3FF]">
               {isAr ? 'سجّل متجرك' : 'Register'}
             </a>
-            <a href="#faq" className="whitespace-nowrap transition-colors hover:text-[#111318] dark:hover:text-[#DFBE70]">
+            <a href="#faq" className="whitespace-nowrap transition-colors hover:text-[#0B2A5B] dark:hover:text-[#4DA3FF]">
               {isAr ? 'الأسئلة الشائعة' : 'FAQ'}
             </a>
           </nav>
@@ -277,7 +277,7 @@ export function PublicSite({
               type="button"
               onClick={onToggleLang}
               aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-xl px-2.5 text-xs font-semibold text-[#474D59] transition-colors hover:bg-[#EFEDE8] hover:text-[#111318] dark:text-[#CBD5E1] dark:hover:bg-[#1E222B]"
+              className="inline-flex min-h-[38px] items-center gap-1 rounded-xl px-2.5 text-xs font-semibold text-[#474D59] transition-colors hover:bg-[#EFEDE8] hover:text-[#0B2A5B] dark:text-[#CBD5E1] dark:hover:bg-[#1E222B]"
             >
               <Languages className="h-4 w-4" />
               <span className="hidden sm:inline">{isAr ? 'EN' : 'عربي'}</span>
@@ -286,15 +286,15 @@ export function PublicSite({
               type="button"
               onClick={onToggleTheme}
               aria-label={isAr ? 'تبديل المظهر' : 'Toggle theme'}
-              className="inline-flex min-h-[38px] w-[38px] items-center justify-center rounded-xl text-[#474D59] transition-colors hover:bg-[#EFEDE8] hover:text-[#111318] dark:text-[#CBD5E1] dark:hover:bg-[#1E222B]"
+              className="inline-flex min-h-[38px] w-[38px] items-center justify-center rounded-xl text-[#474D59] transition-colors hover:bg-[#EFEDE8] hover:text-[#0B2A5B] dark:text-[#CBD5E1] dark:hover:bg-[#1E222B]"
             >
-              {theme === 'dark' ? <Sun className="h-4 w-4 text-[#DFBE70]" /> : <Moon className="h-4 w-4" />}
+              {theme === 'dark' ? <Sun className="h-4 w-4 text-[#4DA3FF]" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={onOpenLogin}
               data-testid="open-team-login-btn"
-              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#111318] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#C8A24A] hover:text-[#111318] dark:bg-[#C8A24A] dark:text-[#111318] dark:hover:bg-[#DFBE70]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0B2A5B] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#1677FF] hover:text-[#0B2A5B] dark:bg-[#1677FF] dark:text-[#0B2A5B] dark:hover:bg-[#4DA3FF]"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>{isAr ? 'دخول الفريق' : 'Team Login'}</span>
@@ -304,15 +304,15 @@ export function PublicSite({
       </header>
 
       {/* Mobile-First Hero Section */}
-      <section id="top" className="border-b border-[#E5E2DA] bg-white dark:border-[#242833] dark:bg-[#111318]">
+      <section id="top" className="border-b border-[#E5E2DA] bg-white dark:border-[#242833] dark:bg-[#0B2A5B]">
         <div className="mx-auto max-w-6xl space-y-8 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
           <div className="mx-auto max-w-3xl space-y-5 text-center">
-            <div className="text-xs font-bold tracking-wide text-[#9A7828] dark:text-[#DFBE70]">
+            <div className="text-xs font-bold tracking-wide text-[#0B2A5B] dark:text-[#4DA3FF]">
               {isAr ? 'جميع إمارات الدولة السبع' : 'All Seven UAE Emirates'}
             </div>
 
             <h1
-              className="font-extrabold leading-[1.15] tracking-tight text-[#111318] dark:text-white"
+              className="font-extrabold leading-[1.15] tracking-tight text-[#0B2A5B] dark:text-white"
               style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)', textWrap: 'balance' }}
             >
               {isAr ? BRAND_CONFIG.headlineAr : BRAND_CONFIG.headlineEn}
@@ -320,7 +320,7 @@ export function PublicSite({
 
             <p className="mx-auto max-w-xl text-base leading-relaxed text-[#4E5563] dark:text-[#B4BCC9]">
               {isAr ? BRAND_CONFIG.subheadlineAr : BRAND_CONFIG.subheadlineEn}
-              <span className="mt-1 block font-semibold text-[#111318] dark:text-[#DFBE70]">
+              <span className="mt-1 block font-semibold text-[#0B2A5B] dark:text-[#4DA3FF]">
                 {isAr ? BRAND_CONFIG.pricingContactAr : BRAND_CONFIG.pricingContactEn}
               </span>
             </p>
@@ -328,7 +328,7 @@ export function PublicSite({
             <div className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:items-center">
               <a
                 href="#register"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#C8A24A] px-8 text-sm font-extrabold text-[#111318] transition-colors hover:bg-[#DFBE70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A] focus-visible:ring-offset-2"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#1677FF] px-8 text-sm font-extrabold text-[#0B2A5B] transition-colors hover:bg-[#4DA3FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] focus-visible:ring-offset-2"
               >
                 <span>{isAr ? 'سجّل متجرك' : 'Register Your Store'}</span>
                 <DirArrow className="h-4 w-4" />
@@ -345,7 +345,7 @@ export function PublicSite({
             </div>
 
             {/* Clear Visible Contact Numbers */}
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-sm font-semibold text-[#111318] dark:text-white" dir="ltr">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-sm font-semibold text-[#0B2A5B] dark:text-white" dir="ltr">
               <a
                 href={directWaUrl}
                 target="_blank"
@@ -358,9 +358,9 @@ export function PublicSite({
               <span aria-hidden="true" className="text-[#D4CFC4] dark:text-[#2D3240]">·</span>
               <a
                 href={`tel:${BRAND_CONFIG.phoneTel}`}
-                className="font-num inline-flex items-center gap-2 transition-colors hover:text-[#C8A24A]"
+                className="font-num inline-flex items-center gap-2 transition-colors hover:text-[#1677FF]"
               >
-                <Phone className="h-4 w-4 text-[#C8A24A]" />
+                <Phone className="h-4 w-4 text-[#1677FF]" />
                 <span>{BRAND_CONFIG.phoneDisplay}</span>
               </a>
             </div>
@@ -374,10 +374,10 @@ export function PublicSite({
       {/* How to Start in 3 Steps */}
       <section id="steps" className="mx-auto max-w-6xl space-y-10 px-4 py-16 sm:px-6 lg:py-20">
         <div className="fdl-reveal max-w-xl space-y-2">
-          <div className="text-xs font-bold text-[#9A7828] dark:text-[#DFBE70]">
+          <div className="text-xs font-bold text-[#0B2A5B] dark:text-[#4DA3FF]">
             {isAr ? 'بداية سريعة وواضحة' : 'Simple onboarding'}
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#111318] dark:text-white sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2A5B] dark:text-white sm:text-3xl">
             {isAr ? 'كيف تبدأ في 3 خطوات' : 'How to start in 3 steps'}
           </h2>
         </div>
@@ -411,8 +411,8 @@ export function PublicSite({
               className="fdl-reveal space-y-3 rounded-3xl border border-[#E5E2DA] bg-white p-6 dark:border-[#242833] dark:bg-[#161920]"
               style={{ transitionDelay: `${idx * 70}ms` }}
             >
-              <div className="font-num text-sm font-extrabold text-[#C8A24A]">{item.step}</div>
-              <h3 className="text-lg font-bold text-[#111318] dark:text-white">
+              <div className="font-num text-sm font-extrabold text-[#1677FF]">{item.step}</div>
+              <h3 className="text-lg font-bold text-[#0B2A5B] dark:text-white">
                 {isAr ? item.titleAr : item.titleEn}
               </h3>
               <p className="text-sm leading-relaxed text-[#565D6A] dark:text-[#A9B1C0]">
@@ -426,19 +426,19 @@ export function PublicSite({
       {/* Animated 7-Emirates Coverage Map & Dynamic Pricing Policy */}
       <section
         id="coverage"
-        className="border-y border-[#E5E2DA] bg-white py-16 dark:border-[#242833] dark:bg-[#111318] lg:py-20"
+        className="border-y border-[#E5E2DA] bg-white py-16 dark:border-[#242833] dark:bg-[#0B2A5B] lg:py-20"
       >
         <div className="fdl-reveal mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-2">
-              <div className="text-xs font-bold text-[#9A7828] dark:text-[#DFBE70]">
+              <div className="text-xs font-bold text-[#0B2A5B] dark:text-[#4DA3FF]">
                 {isAr ? 'شبكة التغطية' : 'Coverage Network'}
               </div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#111318] dark:text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2A5B] dark:text-white sm:text-3xl">
                 {isAr ? 'تغطية الإمارات السبع' : 'Coverage across all 7 emirates'}
               </h2>
             </div>
-            <p className="text-sm font-semibold text-[#9A7828] dark:text-[#DFBE70]">
+            <p className="text-sm font-semibold text-[#0B2A5B] dark:text-[#4DA3FF]">
               {isAr ? BRAND_CONFIG.pricingContactAr : BRAND_CONFIG.pricingContactEn}
             </p>
           </div>
@@ -463,10 +463,10 @@ export function PublicSite({
                     : DEFAULT_DELIVERY_ZONES.map((z) => ({ ...z, baseAed: null, vatPct: 5, totalAed: z.defaultRateAed ?? null }))
                   ).map((z) => (
                     <tr key={z.id} className="bg-white dark:bg-[#14171E]">
-                      <td className="px-4 py-3.5 font-bold text-[#111318] dark:text-white">
+                      <td className="px-4 py-3.5 font-bold text-[#0B2A5B] dark:text-white">
                         {isAr ? z.titleAr : z.titleEn}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold text-[#9A7828] dark:text-[#DFBE70]">
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#4DA3FF]">
                         {formatZoneRateDisplay(z, lang)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#565D6A] dark:text-[#A9B1C0]">
@@ -488,7 +488,7 @@ export function PublicSite({
 
       <section id="calculator" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="rounded-3xl border border-[#E5E2DA] bg-white p-6 shadow-sm dark:border-[#242833] dark:bg-[#14171E] sm:p-8">
-          <h2 className="text-2xl font-black text-[#111318] dark:text-white">{isAr ? 'حاسبة سعر التوصيل' : 'Delivery Rate Calculator'}</h2>
+          <h2 className="text-2xl font-black text-[#0B2A5B] dark:text-white">{isAr ? 'حاسبة سعر التوصيل' : 'Delivery Rate Calculator'}</h2>
           <p className="mt-2 text-sm text-[#565D6A] dark:text-[#A9B1C0]">{isAr ? 'احسب تكلفة طلباتك فوراً بالأسعار المعلنة، وتوجد عروض خاصة كلما زاد عدد طلباتك.' : 'Estimate your delivery cost instantly at published rates, with special volume offers as your orders grow.'}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <label className="text-sm font-bold">{isAr ? 'منطقة التوصيل' : 'Delivery zone'}
@@ -502,7 +502,7 @@ export function PublicSite({
             <label className="text-sm font-bold">{isAr ? 'عدد الطلبات' : 'Number of orders'}
               <input type="number" min={1} value={calcOrders} onChange={(e) => setCalcOrders(Number(e.target.value))} className="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-transparent px-3 py-3 dark:border-[#242833]" />
             </label>
-            <div className="rounded-2xl bg-[#111318] p-4 text-white dark:bg-[#C8A24A] dark:text-[#111318]">
+            <div className="rounded-2xl bg-[#0B2A5B] p-4 text-white dark:bg-[#1677FF] dark:text-[#0B2A5B]">
               <div className="text-xs font-bold opacity-80">{isAr ? 'التكلفة التقديرية' : 'Estimated cost'}</div>
               <div className="mt-1 text-3xl font-black">{calcTotal} {isAr ? 'درهم' : 'AED'}</div>
               <a href={directWaUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-bold underline">{isAr ? 'اطلب عرض الكمية عبر واتساب' : 'Ask for volume offer on WhatsApp'}</a>
@@ -515,10 +515,10 @@ export function PublicSite({
         <div className="fdl-reveal grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <div className="space-y-3">
-              <div className="text-xs font-bold text-[#9A7828] dark:text-[#DFBE70]">
+              <div className="text-xs font-bold text-[#0B2A5B] dark:text-[#4DA3FF]">
                 {isAr ? 'تسجيل متجر جديد' : 'Merchant Registration'}
               </div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#111318] dark:text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2A5B] dark:text-white sm:text-3xl">
                 {isAr ? 'سجّل متجرك وتواصل معنا' : 'Register your store'}
               </h2>
               <p className="text-sm leading-relaxed text-[#565D6A] dark:text-[#A9B1C0]">
@@ -544,10 +544,10 @@ export function PublicSite({
               </a>
               <a
                 href={`tel:${BRAND_CONFIG.phoneTel}`}
-                className="font-num flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#DCD8CE] bg-white px-4 text-sm font-bold text-[#111318] transition-colors hover:border-[#C8A24A] dark:border-[#2F3544] dark:bg-[#111318] dark:text-white"
+                className="font-num flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#DCD8CE] bg-white px-4 text-sm font-bold text-[#0B2A5B] transition-colors hover:border-[#1677FF] dark:border-[#2F3544] dark:bg-[#0B2A5B] dark:text-white"
                 dir="ltr"
               >
-                <Phone className="h-4 w-4 text-[#C8A24A]" />
+                <Phone className="h-4 w-4 text-[#1677FF]" />
                 <span>{BRAND_CONFIG.phoneDisplay}</span>
               </a>
             </div>
@@ -569,8 +569,8 @@ export function PublicSite({
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-xl font-extrabold text-[#111318] dark:text-white">{success.message}</h3>
-                  <p className="font-num text-sm font-bold text-[#9A7828] dark:text-[#DFBE70]">
+                  <h3 className="text-xl font-extrabold text-[#0B2A5B] dark:text-white">{success.message}</h3>
+                  <p className="font-num text-sm font-bold text-[#0B2A5B] dark:text-[#4DA3FF]">
                     {isAr ? `رقم المرجع: ${success.referenceCode}` : `Reference: ${success.referenceCode}`}
                   </p>
                 </div>
@@ -587,7 +587,7 @@ export function PublicSite({
                   <button
                     type="button"
                     onClick={() => setSuccess(null)}
-                    className="inline-flex min-h-[46px] items-center rounded-2xl border border-[#DCD8CE] px-5 text-sm font-semibold text-[#111318] hover:border-[#C8A24A] dark:border-[#2F3544] dark:text-white"
+                    className="inline-flex min-h-[46px] items-center rounded-2xl border border-[#DCD8CE] px-5 text-sm font-semibold text-[#0B2A5B] hover:border-[#1677FF] dark:border-[#2F3544] dark:text-white"
                   >
                     {isAr ? 'تسجيل متجر آخر' : 'Register another store'}
                   </button>
@@ -608,7 +608,7 @@ export function PublicSite({
                 />
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <label className="block space-y-1.5 text-xs font-semibold text-[#111318] dark:text-[#E8E6E1]">
+                  <label className="block space-y-1.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#E8E6E1]">
                     <span>{isAr ? 'اسم المتجر *' : 'Store Name *'}</span>
                     <input
                       type="text"
@@ -616,11 +616,11 @@ export function PublicSite({
                       value={form.businessName}
                       onChange={(e) => setForm((p) => ({ ...p, businessName: e.target.value }))}
                       placeholder={isAr ? 'مثال: متجر النخبة' : 'e.g. Elite Store'}
-                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#111318] focus:border-[#C8A24A] focus:outline-none dark:border-[#2E3442] dark:bg-[#111318] dark:text-white"
+                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#0B2A5B] focus:border-[#1677FF] focus:outline-none dark:border-[#2E3442] dark:bg-[#0B2A5B] dark:text-white"
                     />
                   </label>
 
-                  <label className="block space-y-1.5 text-xs font-semibold text-[#111318] dark:text-[#E8E6E1]">
+                  <label className="block space-y-1.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#E8E6E1]">
                     <span>{isAr ? 'اسم المسؤول *' : 'Contact Person *'}</span>
                     <input
                       type="text"
@@ -628,11 +628,11 @@ export function PublicSite({
                       value={form.contactPerson}
                       onChange={(e) => setForm((p) => ({ ...p, contactPerson: e.target.value }))}
                       placeholder={isAr ? 'الاسم الكامل' : 'Full name'}
-                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#111318] focus:border-[#C8A24A] focus:outline-none dark:border-[#2E3442] dark:bg-[#111318] dark:text-white"
+                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#0B2A5B] focus:border-[#1677FF] focus:outline-none dark:border-[#2E3442] dark:bg-[#0B2A5B] dark:text-white"
                     />
                   </label>
 
-                  <label className="block space-y-1.5 text-xs font-semibold text-[#111318] dark:text-[#E8E6E1]">
+                  <label className="block space-y-1.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#E8E6E1]">
                     <span>{isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}</span>
                     <input
                       type="tel"
@@ -641,16 +641,16 @@ export function PublicSite({
                       value={form.phoneRaw}
                       onChange={(e) => setForm((p) => ({ ...p, phoneRaw: e.target.value }))}
                       placeholder="+971 5X XXX XXXX"
-                      className="font-num min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#111318] focus:border-[#C8A24A] focus:outline-none dark:border-[#2E3442] dark:bg-[#111318] dark:text-white"
+                      className="font-num min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#0B2A5B] focus:border-[#1677FF] focus:outline-none dark:border-[#2E3442] dark:bg-[#0B2A5B] dark:text-white"
                     />
                   </label>
 
-                  <label className="block space-y-1.5 text-xs font-semibold text-[#111318] dark:text-[#E8E6E1]">
+                  <label className="block space-y-1.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#E8E6E1]">
                     <span>{isAr ? 'الإمارة *' : 'Emirate *'}</span>
                     <select
                       value={form.emirate}
                       onChange={(e) => setForm((p) => ({ ...p, emirate: e.target.value }))}
-                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#111318] focus:border-[#C8A24A] focus:outline-none dark:border-[#2E3442] dark:bg-[#111318] dark:text-white"
+                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#0B2A5B] focus:border-[#1677FF] focus:outline-none dark:border-[#2E3442] dark:bg-[#0B2A5B] dark:text-white"
                     >
                       {UAE_EMIRATES.map((em) => (
                         <option key={em.value} value={em.value}>
@@ -660,12 +660,12 @@ export function PublicSite({
                     </select>
                   </label>
 
-                  <label className="block space-y-1.5 text-xs font-semibold text-[#111318] dark:text-[#E8E6E1]">
+                  <label className="block space-y-1.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#E8E6E1]">
                     <span>{isAr ? 'النشاط *' : 'Activity *'}</span>
                     <select
                       value={form.category}
                       onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
-                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#111318] focus:border-[#C8A24A] focus:outline-none dark:border-[#2E3442] dark:bg-[#111318] dark:text-white"
+                      className="min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#0B2A5B] focus:border-[#1677FF] focus:outline-none dark:border-[#2E3442] dark:bg-[#0B2A5B] dark:text-white"
                     >
                       {ACTIVITIES.map((act) => (
                         <option key={act.value} value={act.value}>
@@ -675,7 +675,7 @@ export function PublicSite({
                     </select>
                   </label>
 
-                  <label className="block space-y-1.5 text-xs font-semibold text-[#111318] dark:text-[#E8E6E1]">
+                  <label className="block space-y-1.5 text-xs font-semibold text-[#0B2A5B] dark:text-[#E8E6E1]">
                     <span>{isAr ? 'عدد الطلبات اليومي' : 'Daily Orders Count'}</span>
                     <input
                       type="number"
@@ -685,18 +685,18 @@ export function PublicSite({
                       value={form.estimatedDailyOrders}
                       onChange={(e) => setForm((p) => ({ ...p, estimatedDailyOrders: e.target.value }))}
                       placeholder="10"
-                      className="font-num min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#111318] focus:border-[#C8A24A] focus:outline-none dark:border-[#2E3442] dark:bg-[#111318] dark:text-white"
+                      className="font-num min-h-[44px] w-full rounded-xl border border-[#D8D4CA] bg-[#FBFBF9] px-3.5 text-sm font-normal text-[#0B2A5B] focus:border-[#1677FF] focus:outline-none dark:border-[#2E3442] dark:bg-[#0B2A5B] dark:text-white"
                     />
                   </label>
                 </div>
 
                 {/* Explicit unchecked-by-default contact consent */}
-                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E5E2DA] bg-[#F7F7F5] p-3.5 text-xs leading-relaxed text-[#3E4452] dark:border-[#2A2F3A] dark:bg-[#111318] dark:text-[#CBD5E1]">
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E5E2DA] bg-[#F7F7F5] p-3.5 text-xs leading-relaxed text-[#3E4452] dark:border-[#2A2F3A] dark:bg-[#0B2A5B] dark:text-[#CBD5E1]">
                   <input
                     type="checkbox"
                     checked={form.consentAccepted}
                     onChange={(e) => setForm((p) => ({ ...p, consentAccepted: e.target.checked }))}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#C8A24A]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#1677FF]"
                     required
                   />
                   <span>
@@ -709,7 +709,7 @@ export function PublicSite({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[#111318] px-6 text-sm font-extrabold text-white transition-colors hover:bg-[#C8A24A] hover:text-[#111318] disabled:opacity-60 dark:bg-[#C8A24A] dark:text-[#111318] dark:hover:bg-[#DFBE70]"
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0B2A5B] px-6 text-sm font-extrabold text-white transition-colors hover:bg-[#1677FF] hover:text-[#0B2A5B] disabled:opacity-60 dark:bg-[#1677FF] dark:text-[#0B2A5B] dark:hover:bg-[#4DA3FF]"
                 >
                   <Send className="h-4 w-4" />
                   <span>
@@ -731,14 +731,14 @@ export function PublicSite({
       {/* FAQ Section */}
       <section
         id="faq"
-        className="border-t border-[#E5E2DA] bg-white py-16 dark:border-[#242833] dark:bg-[#111318] lg:py-20"
+        className="border-t border-[#E5E2DA] bg-white py-16 dark:border-[#242833] dark:bg-[#0B2A5B] lg:py-20"
       >
         <div className="fdl-reveal mx-auto max-w-4xl space-y-8 px-4 sm:px-6">
           <div className="space-y-2 text-center">
-            <div className="text-xs font-bold text-[#9A7828] dark:text-[#DFBE70]">
+            <div className="text-xs font-bold text-[#0B2A5B] dark:text-[#4DA3FF]">
               {isAr ? 'معلومات واضحة' : 'Clear answers'}
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#111318] dark:text-white sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#0B2A5B] dark:text-white sm:text-3xl">
               {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
             </h2>
           </div>
@@ -752,11 +752,11 @@ export function PublicSite({
                     type="button"
                     onClick={() => setOpenFaq(open ? null : idx)}
                     aria-expanded={open}
-                    className="flex min-h-[58px] w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-bold text-[#111318] transition-colors hover:text-[#9A7828] dark:text-white dark:hover:text-[#DFBE70]"
+                    className="flex min-h-[58px] w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-bold text-[#0B2A5B] transition-colors hover:text-[#0B2A5B] dark:text-white dark:hover:text-[#4DA3FF]"
                   >
                     <span>{isAr ? item.qAr : item.qEn}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#C8A24A] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                      className={`h-4 w-4 shrink-0 text-[#1677FF] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
                     />
                   </button>
                   {open && (
@@ -772,7 +772,7 @@ export function PublicSite({
       </section>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-[#E5E2DA] bg-[#111318] py-10 text-white dark:border-[#242833]">
+      <footer className="border-t border-[#E5E2DA] bg-[#0B2A5B] py-10 text-white dark:border-[#242833]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-start">
           <div className="flex items-center gap-3">
             <BrandLogo size={36} />
@@ -788,7 +788,7 @@ export function PublicSite({
             <a href={directWaUrl} target="_blank" rel="noopener noreferrer" className="font-num hover:text-[#1FA855]">
               WhatsApp: {BRAND_CONFIG.whatsappDisplay}
             </a>
-            <a href={`tel:${BRAND_CONFIG.phoneTel}`} className="font-num hover:text-[#DFBE70]">
+            <a href={`tel:${BRAND_CONFIG.phoneTel}`} className="font-num hover:text-[#4DA3FF]">
               Call: {BRAND_CONFIG.phoneDisplay}
             </a>
           </div>

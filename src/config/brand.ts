@@ -6,10 +6,10 @@
  */
 
 export const BRAND_CONFIG = {
-  nameAr: 'توصيل سريع',
-  nameEn: 'Fast Delivery',
-  headlineAr: 'توصيل سريع لكل الإمارات',
-  headlineEn: 'Fast Delivery Across All Emirates',
+  nameAr: 'مكانك لخدمات التوصيل',
+  nameEn: 'MAKANK Delivery Services',
+  headlineAr: 'مكانك.. توصيلك بأمان',
+  headlineEn: 'MAKANK.. Your Delivery, Safely',
   subheadlineAr: 'مكانك لخدمات التوصيل — شريك توصيل موثوق للمتاجر الإلكترونية في جميع إمارات الدولة السبع ودول مجلس التعاون. سجّل متجرك مع الأستاذ محمود صابر: التوصيل داخل الإمارات 25 درهم، والمناطق الغربية 45 درهم، وفلوس الدفع عند الاستلام توصلك ثاني يوم تحويلاً أو نقداً.',
   subheadlineEn: 'Reliable delivery partner for e-commerce stores and businesses across all seven UAE emirates.',
   workspaceSubAr: 'منظومة إدارة التجار والتوصيل',
@@ -29,16 +29,16 @@ export const BRAND_CONFIG = {
   exampleEmailDomain: 'example.ae',
   // Palette: deep charcoal, crisp white, refined metallic gold
   colors: {
-    charcoal: '#111318',
+    charcoal: '#0B2A5B',
     charcoalSurface: '#181B22',
     charcoalMuted: '#242934',
     white: '#FFFFFF',
     canvasLight: '#F7F7F5',
-    gold: '#C8A24A',
-    goldLight: '#DFBE70',
-    goldDark: '#9A7828',
+    gold: '#1677FF',
+    goldLight: '#4DA3FF',
+    goldDark: '#0B2A5B',
     whatsapp: '#1FA855',
-    carRed: '#C81D25',
+    carRed: '#E31E24',
   },
 } as const;
 
