@@ -11,7 +11,7 @@ export const BRAND_CONFIG = {
   headlineAr: 'مكانك.. توصيلك بأمان',
   headlineEn: 'MAKANK.. Your Delivery, Safely',
   subheadlineAr: 'مكانك لخدمات التوصيل — شريك توصيل موثوق للمتاجر الإلكترونية في جميع إمارات الدولة السبع ودول مجلس التعاون. سجّل متجرك مع الأستاذ محمود صابر: التوصيل داخل الإمارات 25 درهم، والمناطق الغربية 45 درهم، وفلوس الدفع عند الاستلام توصلك ثاني يوم تحويلاً أو نقداً.',
-  subheadlineEn: 'Reliable delivery partner for e-commerce stores and businesses across all seven UAE emirates.',
+  subheadlineEn: 'MAKANK Delivery Services — a trusted delivery partner for e-commerce stores across all seven UAE emirates and the GCC. Register with Mr. Mahmoud Saber: AED 25 within the UAE, AED 45 western regions, and your cash-on-delivery money reaches you the next day, by transfer or in cash.',
   workspaceSubAr: 'منظومة إدارة التجار والتوصيل',
   workspaceSubEn: 'Merchant & Delivery Workspace',
   referencePrefix: 'FDL',
@@ -27,7 +27,7 @@ export const BRAND_CONFIG = {
   pricingContactEn: 'AED 25 within the UAE — AED 45 western regions',
   // Domain-neutral placeholder email domain for UI examples
   exampleEmailDomain: 'example.ae',
-  // Palette: deep charcoal, crisp white, refined metallic gold
+  // Palette: MAKANK navy, brand blue, signal red, crisp white
   colors: {
     charcoal: '#0B2A5B',
     charcoalSurface: '#181B22',

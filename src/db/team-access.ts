@@ -622,3 +622,44 @@ export async function registerPublicMerchant(input: {
     client.release();
   }
 }
+
+export async function createPublicOrderRequest(input: {
+  store: string;
+  phone: string;
+  destination: string;
+  codAmount?: string;
+  notes?: string;
+}) {
+  const refCode = `ORD-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+  const messageAr = [
+    `المرجع: ${refCode}`,
+    `المتجر: ${input.store.trim()}`,
+    `الهاتف / واتساب: ${input.phone.trim()}`,
+    `منطقة التوصيل: ${input.destination.trim()}`,
+    `مبلغ الدفع عند الاستلام: ${(input.codAmount || '0').trim()}`,
+    input.notes?.trim() ? `ملاحظات الطلب: ${input.notes.trim()}` : '',
+    'سجّل عبر مساعدة ليلى في الموقع',
+  ].filter(Boolean).join('\n');
+  const messageEn = [
+    `Ref: ${refCode}`,
+    `Store: ${input.store.trim()}`,
+    `Phone / WhatsApp: ${input.phone.trim()}`,
+    `Destination: ${input.destination.trim()}`,
+    `COD amount: ${(input.codAmount || '0').trim()}`,
+    input.notes?.trim() ? `Order notes: ${input.notes.trim()}` : '',
+    'Recorded via Layla assistant on the website',
+  ].filter(Boolean).join('\n');
+  await pool.query(
+    `INSERT INTO workflow_notifications
+       (company_id, trigger_type, title_ar, title_en, message_ar, message_en, severity, entity_type)
+     VALUES ($1,'public_order_request',$2,$3,$4,$5,'info','order_requests')`,
+    [
+      DEFAULT_COMPANY_ID,
+      `طلب توصيل جديد من ${input.store.trim()} (${refCode})`,
+      `New delivery order from ${input.store.trim()} (${refCode})`,
+      messageAr,
+      messageEn,
+    ],
+  );
+  return { referenceCode: refCode };
+}

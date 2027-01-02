@@ -9,7 +9,12 @@ import {
   Moon,
   Phone,
   Send,
+  ShieldCheck,
   Sun,
+  Truck,
+  Wallet,
+  PackageCheck,
+  BadgePercent,
 } from 'lucide-react';
 import type { Lang } from '../i18n';
 import {
@@ -22,6 +27,8 @@ import {
 import { BrandLogo } from './platform/BrandLogo';
 import { SportyDeliveryCar } from './SportyDeliveryCar';
 import { UaeCoverageMap } from './platform/UaeCoverageMap';
+import { LAYLA_AVATAR_IMG, MAKANK_LOGO_IMG } from '../assets/makankAssets';
+import { LaylaAssistant } from './LaylaAssistant';
 
 interface PublicSiteProps {
   lang: Lang;
@@ -75,8 +82,8 @@ const FAQ_ITEMS = [
   {
     qAr: 'هل يوجد دفع عند الاستلام (COD) ومرتجعات؟',
     qEn: 'Are Cash on Delivery (COD) and returns supported?',
-    aAr: 'يمكنك توضيح احتياجك للدفع عند الاستلام أو المرتجعات عند التواصل معنا وسنؤكد معك آلية التنسيق المناسبة.',
-    aEn: 'Let us know your COD and returns requirements during onboarding so we can confirm the setup that fits your store.',
+    aAr: 'نعم، يوجد دفع عند الاستلام، وفلوسك توصلك في اليوم التالي مباشرة تحويلاً إلى حسابك أو نقداً إذا فضّلت. وضّح احتياجك للمرتجعات عند التسجيل وسنؤكد معك الآلية المناسبة.',
+    aEn: 'Yes — cash on delivery is supported and your money reaches you the next day, by bank transfer or in cash if you prefer. Tell us your returns needs at registration and we will confirm the right setup.',
   },
 ] as const;
 
@@ -297,77 +304,99 @@ export function PublicSite({
               className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0B2A5B] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#1677FF] hover:text-[#0B2A5B] dark:bg-[#1677FF] dark:text-[#0B2A5B] dark:hover:bg-[#4DA3FF]"
             >
               <LogIn className="h-3.5 w-3.5" />
-              <span>{isAr ? 'دخول الفريق' : 'Team Login'}</span>
+              <span>{isAr ? 'تسجيل الدخول' : 'Sign In'}</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile-First Hero Section */}
-      <section id="top" className="border-b border-[#E5E2DA] bg-white dark:border-[#242833] dark:bg-[#0B2A5B]">
-        <div className="mx-auto max-w-6xl space-y-8 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
-          <div className="mx-auto max-w-3xl space-y-5 text-center">
-            <div className="text-xs font-bold tracking-wide text-[#0B2A5B] dark:text-[#4DA3FF]">
-              {isAr ? 'جميع إمارات الدولة السبع' : 'All Seven UAE Emirates'}
+      {/* MAKANK Hero */}
+      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-[#0A1F45] via-[#0B2A5B] to-[#0E3A7D] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 start-1/4 h-80 w-80 rounded-full bg-[#1677FF]/30 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 end-0 h-96 w-96 rounded-full bg-[#E31E24]/20 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-2 lg:pb-20 lg:pt-16">
+          <div className="space-y-6 text-center lg:text-start">
+            <div className="mx-auto w-fit rounded-3xl bg-white p-3 shadow-[0_18px_44px_rgba(0,0,0,0.35)] lg:mx-0">
+              <img src={MAKANK_LOGO_IMG} alt={isAr ? 'شعار مكانك لخدمات التوصيل' : 'MAKANK Delivery Services logo'} width={574} height={427} className="h-24 w-auto sm:h-28" draggable={false} />
             </div>
-
-            <h1
-              className="font-extrabold leading-[1.15] tracking-tight text-[#0B2A5B] dark:text-white"
-              style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)', textWrap: 'balance' }}
-            >
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold text-[#BFE0FF]">
+              <Truck className="h-4 w-4 text-[#4DA3FF]" />
+              {isAr ? 'توصيل لمتاجر الإمارات السبع ودول مجلس التعاون' : 'Delivery for stores across the 7 emirates & GCC'}
+            </div>
+            <h1 className="makank-shine-text font-black leading-[1.12] tracking-tight" style={{ fontSize: 'clamp(2.4rem, 5.5vw, 4.2rem)', textWrap: 'balance' }}>
               {isAr ? BRAND_CONFIG.headlineAr : BRAND_CONFIG.headlineEn}
             </h1>
-
-            <p className="mx-auto max-w-xl text-base leading-relaxed text-[#4E5563] dark:text-[#B4BCC9]">
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-[#D7E7FF] lg:mx-0">
               {isAr ? BRAND_CONFIG.subheadlineAr : BRAND_CONFIG.subheadlineEn}
-              <span className="mt-1 block font-semibold text-[#0B2A5B] dark:text-[#4DA3FF]">
-                {isAr ? BRAND_CONFIG.pricingContactAr : BRAND_CONFIG.pricingContactEn}
-              </span>
             </p>
-
-            <div className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:items-center">
-              <a
-                href="#register"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#1677FF] px-8 text-sm font-extrabold text-[#0B2A5B] transition-colors hover:bg-[#4DA3FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] focus-visible:ring-offset-2"
-              >
-                <span>{isAr ? 'سجّل متجرك' : 'Register Your Store'}</span>
+            <div className="flex flex-wrap items-stretch justify-center gap-3 lg:justify-start">
+              {[
+                { v: '25', ar: 'داخل الإمارات', en: 'Within UAE' },
+                { v: '45', ar: 'المناطق الغربية', en: 'Western regions' },
+                { v: '60', ar: 'عُمان', en: 'Oman' },
+                { v: '75', ar: 'دول الخليج', en: 'GCC countries' },
+              ].map((pr, i) => (
+                <div key={pr.v} className={`makank-card-hover rounded-2xl px-4 py-3 text-center shadow-lg ${i % 2 ? 'bg-[#E31E24] text-white' : 'bg-white text-[#0B2A5B]'}`}>
+                  <div className="font-num text-2xl font-black leading-none">{pr.v} <span className="text-xs font-bold">{isAr ? 'درهم' : 'AED'}</span></div>
+                  <div className={`mt-1 text-[11px] font-bold ${i % 2 ? 'text-white/85' : 'text-[#1677FF]'}`}>{isAr ? pr.ar : pr.en}</div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col items-stretch justify-center gap-3 pt-1 sm:flex-row sm:items-center lg:justify-start">
+              <a href="#register" className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#E31E24] px-8 text-sm font-black text-white shadow-[0_14px_34px_rgba(227,30,36,0.45)] transition hover:bg-[#C81D25] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <span>{isAr ? 'سجّل متجرك الآن' : 'Register Your Store'}</span>
                 <DirArrow className="h-4 w-4" />
               </a>
-              <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#1FA855] px-7 text-sm font-bold text-white transition-colors hover:bg-[#198E47] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FA855] focus-visible:ring-offset-2"
-              >
+              <a href={directWaUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#1FA855] px-7 text-sm font-bold text-white shadow-[0_14px_34px_rgba(31,168,85,0.4)] transition hover:bg-[#198E47] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>{isAr ? 'واتساب مباشر' : 'WhatsApp Us'}</span>
               </a>
             </div>
-
-            {/* Clear Visible Contact Numbers */}
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-sm font-semibold text-[#0B2A5B] dark:text-white" dir="ltr">
-              <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-num inline-flex items-center gap-2 transition-colors hover:text-[#1FA855]"
-              >
-                <WhatsAppIcon className="h-4 w-4 text-[#1FA855]" />
-                <span>{BRAND_CONFIG.whatsappDisplay}</span>
+            <div className="flex flex-col items-center gap-1.5 pt-1 text-sm font-bold text-white lg:items-start" dir="ltr">
+              <a href={directWaUrl} target="_blank" rel="noopener noreferrer" className="font-num inline-flex items-center gap-2 hover:text-[#7EE2A8]">
+                <WhatsAppIcon className="h-4 w-4 text-[#1FA855]" /><span>{BRAND_CONFIG.whatsappDisplay}</span>
               </a>
-              <span aria-hidden="true" className="text-[#D4CFC4] dark:text-[#2D3240]">·</span>
-              <a
-                href={`tel:${BRAND_CONFIG.phoneTel}`}
-                className="font-num inline-flex items-center gap-2 transition-colors hover:text-[#1677FF]"
-              >
-                <Phone className="h-4 w-4 text-[#1677FF]" />
-                <span>{BRAND_CONFIG.phoneDisplay}</span>
+              <a href={`tel:${BRAND_CONFIG.phoneTel}`} className="font-num inline-flex items-center gap-2 hover:text-[#9CC8FF]">
+                <Phone className="h-4 w-4 text-[#4DA3FF]" /><span>{BRAND_CONFIG.phoneDisplay}</span>
               </a>
             </div>
+            <p className="text-xs font-semibold text-[#BFE0FF]">
+              {isAr ? 'التسجيل مع الأستاذ محمود صابر — ليصلك عرض الكمية المناسب لمتجرك' : 'Register with Mr. Mahmoud Saber for your volume offer'}
+            </p>
           </div>
-
-          {/* Original Animated Sporty Red Delivery Car */}
           <SportyDeliveryCar lang={lang} />
+        </div>
+        {/* Animated ticker */}
+        <div aria-hidden="true" className="relative overflow-hidden border-t border-white/15 bg-[#061633]/70 py-2.5" dir="ltr">
+          <div className="makank-ticker-track flex w-max gap-10 whitespace-nowrap text-xs font-extrabold text-[#BFE0FF]">
+            {[0, 1].map((n) => (
+              <span key={n} className="flex gap-10">
+                {['MAKANK DELIVERY SERVICES', 'مكانك.. توصيلك بأمان', 'AED 25 WITHIN UAE', 'COD NEXT DAY', 'تغليف آمن • تتبع مباشر', 'GCC DELIVERY', 'عروض كمية للمتاجر'].map((t) => (
+                  <span key={t}>{t} <span className="text-[#E31E24]">◆</span></span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Wallet, ar: 'فلوسك ثاني يوم', en: 'Paid next day', dAr: 'أموال الدفع عند الاستلام توصلك في اليوم التالي تحويلاً أو نقداً.', dEn: 'Your cash-on-delivery money reaches you next day, by transfer or cash.' },
+            { icon: PackageCheck, ar: 'تغليف آمن وتتبع مباشر', en: 'Safe packing, live tracking', dAr: 'تغليف آمن ومتابعة دقيقة لطلبات متجرك حتى باب العميل.', dEn: 'Safe packing and precise follow-up until your customer\'s door.' },
+            { icon: BadgePercent, ar: 'عروض كمية', en: 'Volume offers', dAr: 'كلما زادت طلبات متجرك قلّ سعر التوصيل للطلب الواحد.', dEn: 'The more orders you ship, the lower your per-order rate.' },
+            { icon: ShieldCheck, ar: 'أسعار معلنة واضحة', en: 'Clear published rates', dAr: '25 داخل الإمارات و45 للمناطق الغربية، بلا مفاجآت.', dEn: 'AED 25 within the UAE and AED 45 western regions, no surprises.' },
+          ].map((b, i) => (
+            <article key={b.ar} className="fdl-reveal makank-card-hover space-y-3 rounded-3xl border border-[#DCE8F7] bg-white p-6 shadow-sm dark:border-[#242833] dark:bg-[#14171E]" style={{ transitionDelay: `${i * 70}ms` }}>
+              <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white ${i % 2 ? 'bg-[#E31E24]' : 'bg-[#1677FF]'}`}>
+                <b.icon className="h-6 w-6" />
+              </span>
+              <h3 className="text-lg font-extrabold text-[#0B2A5B] dark:text-white">{isAr ? b.ar : b.en}</h3>
+              <p className="text-sm leading-relaxed text-[#565D6A] dark:text-[#A9B1C0]">{isAr ? b.dAr : b.dEn}</p>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -728,6 +757,28 @@ export function PublicSite({
         </div>
       </section>
 
+
+      {/* Layla — management */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="fdl-reveal flex flex-col items-center gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-l from-[#0B2A5B] to-[#1677FF] p-7 text-white shadow-[0_26px_60px_rgba(11,42,91,0.35)] sm:flex-row sm:p-9">
+          <img src={LAYLA_AVATAR_IMG} alt={isAr ? 'ليلى، مديرة التسويق وتسجيل التجار' : 'Layla, Marketing & Merchant Registration Manager'} width={512} height={512} className="h-36 w-36 shrink-0 rounded-full object-cover ring-4 ring-white/80" />
+          <div className="space-y-2 text-center sm:text-start">
+            <div className="text-xs font-extrabold tracking-wide text-[#BFE0FF]">{isAr ? 'إدارة مكانك' : 'MAKANK Management'}</div>
+            <h2 className="text-2xl font-black sm:text-3xl">{isAr ? 'ليلى' : 'Layla'}</h2>
+            <p className="font-bold text-[#D7E7FF]">{isAr ? 'مديرة التسويق وتسجيل التجار' : 'Marketing & Merchant Registration Manager'}</p>
+            <p className="max-w-xl text-sm leading-relaxed text-[#D7E7FF]">
+              {isAr
+                ? 'أنا مسؤولة عن إدارة تسجيل التجار ومتابعتهم من أول استفسار حتى بدء التوصيل. اسألني في الدردشة الحية عن الأسعار والدفع عند الاستلام، وسأسجّل متجرك وطلباتك بنفسي.'
+                : 'I manage merchant registration and follow-up from first inquiry to first delivery. Ask me in live chat about rates and COD, and I will register your store and orders myself.'}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2 pt-1 sm:justify-start">
+              <a href="mailto:layla@makank.ae" className="font-num rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#0B2A5B]" dir="ltr">layla@makank.ae</a>
+              <a href={directWaUrl} target="_blank" rel="noopener noreferrer" className="font-num rounded-full bg-[#1FA855] px-4 py-2 text-xs font-extrabold text-white" dir="ltr">{BRAND_CONFIG.whatsappDisplay}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section
         id="faq"
@@ -794,6 +845,8 @@ export function PublicSite({
           </div>
         </div>
       </footer>
+
+      <LaylaAssistant lang={lang} />
 
       {/* Clear Floating WhatsApp Action Button */}
       <a

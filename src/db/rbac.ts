@@ -17,6 +17,10 @@ export async function listCompanyUsersAndRoles(actor: AuthUserContext) {
        u.email,
        u.name,
        u.is_active,
+       u.email_verified,
+       u.created_at AS registered_at,
+       u.updated_at AS last_seen_at,
+       CASE WHEN u.firebase_uid IS NOT NULL THEN 'google_or_email_code' ELSE 'email_password' END AS sign_in_method,
        r.code AS role_code,
        r.name_en AS role_name_en,
        r.name_ar AS role_name_ar,
@@ -25,7 +29,7 @@ export async function listCompanyUsersAndRoles(actor: AuthUserContext) {
      JOIN users u ON u.id = ur.user_id
      JOIN roles r ON r.id = ur.role_id
      WHERE ur.company_id = $1
-     ORDER BY u.email ASC`,
+     ORDER BY u.created_at DESC`,
     [actor.companyId],
   );
   return res.rows.map((r) => ({ ...r, email: maskEmail(String(r.email ?? '')) }));

@@ -162,10 +162,13 @@ export async function getOrCreateFirebaseUser(params: {
   email: string;
   name?: string;
   picture?: string;
+  provider?: string;
+  phone?: string;
 }): Promise<AuthUserContext> {
   try {
     const cleanEmail = params.email.trim().toLowerCase();
     const displayName = params.name?.trim() || cleanEmail.split('@')[0];
+    const preExisting = await db.select({ id: users.id }).from(users).where(eq(users.email, cleanEmail)).limit(1);
 
     const upserted = await db
       .insert(users)
@@ -213,6 +216,25 @@ export async function getOrCreateFirebaseUser(params: {
     if (!ctx) {
       throw new Error('User account is inactive or lacks a valid role.');
     }
+    // Registration / sign-in record for management: who, email, method, date.
+    await writeAuditLog({
+      companyId: ctx.companyId,
+      actorId: ctx.id,
+      actorRole: ctx.roleCode,
+      action: preExisting.length === 0 ? 'auth.registered' : 'auth.sign_in',
+      entityType: 'users',
+      entityId: ctx.id,
+      afterState: {
+        name: displayName,
+        email: cleanEmail,
+        phone: params.phone ?? null,
+        provider: params.provider ?? 'firebase',
+        emailVerified: true,
+        registeredAt: user.createdAt ?? null,
+        signedInAt: new Date().toISOString(),
+      },
+      reason: preExisting.length === 0 ? 'New account registered via verified sign-in' : 'Verified sign-in',
+    }).catch(() => undefined);
     return ctx;
   } catch (error) {
     console.error('Database error in getOrCreateFirebaseUser');

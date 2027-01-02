@@ -52,6 +52,8 @@ export async function verifyFirebaseBearerToken(idToken: string): Promise<AuthUs
       email: decoded.email,
       name: typeof decoded.name === 'string' ? decoded.name : undefined,
       picture: typeof decoded.picture === 'string' ? decoded.picture : undefined,
+      provider: decoded.firebase?.sign_in_provider,
+      phone: typeof decoded.phone_number === 'string' ? decoded.phone_number : undefined,
     });
   } catch {
     // Never log raw Firebase ID tokens or detailed credential traces

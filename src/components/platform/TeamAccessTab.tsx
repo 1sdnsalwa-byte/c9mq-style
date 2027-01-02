@@ -137,7 +137,7 @@ export function TeamAccessTab({ lang, onPreviewPublicSite }: Props) {
         `مرحباً ${inv.name}،`,
         `تم تفعيل حسابك كمندوب/ة مبيعات في منظومة ${BRAND_CONFIG.nameAr} (${BRAND_CONFIG.nameEn}).`,
         `رابط الدخول: ${publicUrl}`,
-        `اضغط "دخول الفريق" ← "مندوب مبيعات"`,
+        `اضغط "تسجيل الدخول" ← "مندوب مبيعات"`,
         `البريد الإلكتروني: ${inv.email}`,
         `كلمة المرور المؤقتة: ${inv.password}`,
         labels ? `الأقسام المفعلة لك: ${labels}` : '',

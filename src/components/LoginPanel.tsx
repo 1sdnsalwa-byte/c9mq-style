@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { signInWithPopup } from 'firebase/auth';
+import {
+  isSignInWithEmailLink,
+  sendSignInLinkToEmail,
+  signInWithEmailLink,
+  signInWithPopup,
+} from 'firebase/auth';
 import {
   AlertTriangle,
   Briefcase,
@@ -142,6 +147,8 @@ export function LoginPanel({
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [emailLinkLoading, setEmailLinkLoading] = useState(false);
+  const [emailLinkSent, setEmailLinkSent] = useState<string | null>(null);
   const [runtimeRejectedHost, setRuntimeRejectedHost] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -379,6 +386,73 @@ export function LoginPanel({
     }
   }
 
+
+  async function completeFirebaseSignIn(idToken: string) {
+    const res = await apiFetch('/api/auth/firebase', {
+      method: 'POST',
+      lang,
+      headers: { Authorization: `Bearer ${idToken}` },
+    });
+    const data = await parseJsonSafe<{ user?: AuthenticatedUser; mfaRequired?: boolean; challengeToken?: string }>(res, lang);
+    if (data.mfaRequired && data.challengeToken) {
+      setMfaChallengeToken(data.challengeToken);
+      setMfaCode('');
+      return;
+    }
+    if (!data.user) {
+      throw new Error(lang === 'ar' ? 'تعذر تحميل بيانات المستخدم بعد المصادقة.' : 'Missing user profile after authentication.');
+    }
+    onAuthenticated(data.user);
+  }
+
+  // Email verification-code sign-in: Firebase emails a secure sign-in link/code;
+  // registration only completes after the owner opens it from their inbox.
+  async function handleEmailLinkSend() {
+    const target = email.trim().toLowerCase();
+    if (!target || !target.includes('@')) {
+      setError(lang === 'ar' ? 'أدخل بريدك الإلكتروني أولاً لإرسال كود التحقق.' : 'Enter your email first to receive the verification code.');
+      return;
+    }
+    if (!domainStatus.authorized) {
+      setError(lang === 'ar' ? domainStatus.messageAr : domainStatus.messageEn);
+      return;
+    }
+    setError(null);
+    setEmailLinkSent(null);
+    setEmailLinkLoading(true);
+    try {
+      await sendSignInLinkToEmail(auth, target, {
+        url: `${window.location.origin}/?emailSignIn=1`,
+        handleCodeInApp: true,
+      });
+      window.localStorage.setItem('makankEmailForSignIn', target);
+      setEmailLinkSent(target);
+    } catch (err) {
+      setError(formatAuthError(err, lang, currentHostname));
+    } finally {
+      setEmailLinkLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !isSignInWithEmailLink(auth, window.location.href)) return;
+    let stored = window.localStorage.getItem('makankEmailForSignIn') || '';
+    if (!stored) {
+      stored = window.prompt(lang === 'ar' ? 'أدخل بريدك الإلكتروني لإتمام التحقق' : 'Enter your email to complete verification') || '';
+    }
+    if (!stored) return;
+    setEmailLinkLoading(true);
+    signInWithEmailLink(auth, stored, window.location.href)
+      .then(async (cred) => {
+        window.localStorage.removeItem('makankEmailForSignIn');
+        window.history.replaceState({}, '', window.location.pathname);
+        await completeFirebaseSignIn(await cred.user.getIdToken());
+      })
+      .catch((err) => setError(formatAuthError(err, lang, currentHostname)))
+      .finally(() => setEmailLinkLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function handleCredentialLogin(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -554,7 +628,7 @@ export function LoginPanel({
         <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden bg-[#111318] p-6 text-white lg:col-span-5 lg:p-8">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full bg-[#C8A24A]/15 blur-3xl"
+            className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full bg-[#1677FF]/15 blur-3xl"
           />
           <div className="relative z-10 flex items-center gap-3">
             <BrandLogo size={42} />
@@ -562,7 +636,7 @@ export function LoginPanel({
               <div className="text-lg font-extrabold tracking-tight text-white">
                 {lang === 'ar' ? BRAND_CONFIG.nameAr : BRAND_CONFIG.nameEn}
               </div>
-              <div className="text-xs font-medium text-[#DFBE70]">
+              <div className="text-xs font-medium text-[#9CC8FF]">
                 {lang === 'ar' ? BRAND_CONFIG.headlineAr : BRAND_CONFIG.headlineEn}
               </div>
             </div>
@@ -573,7 +647,7 @@ export function LoginPanel({
           </div>
 
           <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#DFBE70]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#9CC8FF]">
               <ShieldCheck className="h-4 w-4" />
               <span>{lang === 'ar' ? 'بوابة الدخول والتسجيل الموحدة' : 'Unified Access & Registration Portal'}</span>
             </div>
@@ -599,9 +673,9 @@ export function LoginPanel({
               </a>
               <a
                 href={`tel:${BRAND_CONFIG.phoneTel}`}
-                className="font-num inline-flex items-center gap-1.5 hover:text-[#DFBE70]"
+                className="font-num inline-flex items-center gap-1.5 hover:text-[#9CC8FF]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#C8A24A]" />
+                <Phone className="h-3.5 w-3.5 text-[#1677FF]" />
                 {BRAND_CONFIG.phoneDisplay}
               </a>
             </div>
@@ -777,12 +851,12 @@ export function LoginPanel({
               onClick={() => switchMode('staff')}
               className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-bold transition-colors ${
                 mode === 'staff'
-                  ? 'bg-[#111318] text-[#DFBE70]'
+                  ? 'bg-[#111318] text-[#9CC8FF]'
                   : 'text-[#4A413E] hover:bg-white dark:text-[#BDB4B0] dark:hover:bg-[#15171E]'
               }`}
             >
               <Briefcase className="h-3.5 w-3.5 shrink-0" />
-              <span>{lang === 'ar' ? 'دخول الموظفين' : 'Staff Login'}</span>
+              <span>{lang === 'ar' ? 'تسجيل الدخول' : 'Sign In'}</span>
             </button>
 
             <button
@@ -827,8 +901,8 @@ export function LoginPanel({
                 </h3>
                 <p className="text-xs text-[#6B5F5C] dark:text-[#A49B98]">
                   {lang === 'ar'
-                    ? 'مصادقة محمية عبر Firebase Auth مع جلسات خادم HttpOnly وصلاحيات RBAC في PostgreSQL.'
-                    : 'Protected Firebase Auth verified server-side with HttpOnly sessions and PostgreSQL RBAC.'}
+                    ? 'ادخل بحساب Google (يتحقق Google من إيميلك) أو بكود تحقق يصلك على إيميلك. تُسجَّل بياناتك وتاريخ دخولك لدى الإدارة بصلاحيات محددة لكل حساب.'
+                    : 'Sign in with Google (Google verifies your email) or with a verification code emailed to you. Your details and sign-in date are recorded for management with per-account permissions.'}
                 </p>
               </div>
 
@@ -890,6 +964,34 @@ export function LoginPanel({
                 </span>
               </button>
 
+
+              <div className="space-y-2 rounded-xl border border-[#1677FF]/30 bg-[#1677FF]/5 p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B2A5B] dark:text-[#9CC8FF]">
+                  <Mail className="h-4 w-4" />
+                  <span>{lang === 'ar' ? 'أو سجّل بإيميلك: نرسل لك كود تحقق' : 'Or register with your email: we send a verification code'}</span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-[#5A4F4B] dark:text-[#BDB4B0]">
+                  {lang === 'ar'
+                    ? 'اكتب إيميلك في خانة البريد بالأسفل واضغط الزر، وسيصلك رابط/كود تحقق آمن من Firebase. لن يكتمل التسجيل إلا بعد فتحه من بريدك، وتُحفظ بياناتك وتاريخ تسجيلك لدى الإدارة.'
+                    : 'Type your email below and press the button; Firebase emails you a secure verification link/code. Registration completes only after you open it, and your details and registration date are recorded for management.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleEmailLinkSend}
+                  disabled={emailLinkLoading}
+                  data-testid="email-code-btn"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0B2A5B] px-4 text-sm font-bold text-white transition hover:bg-[#1677FF] disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" />
+                  <span>{emailLinkLoading ? (lang === 'ar' ? 'جاري الإرسال...' : 'Sending...') : lang === 'ar' ? 'إرسال كود التحقق إلى إيميلي' : 'Send verification code to my email'}</span>
+                </button>
+                {emailLinkSent && (
+                  <div role="status" className="rounded-lg bg-[#1FA855]/10 px-3 py-2 text-xs font-bold text-[#146B37] dark:text-[#6EE7A0]">
+                    {lang === 'ar' ? `أرسلنا كود التحقق إلى ${emailLinkSent} — افتح بريدك واضغط رابط التحقق لإتمام التسجيل.` : `Verification code sent to ${emailLinkSent} — open your inbox and tap the link to finish.`}
+                  </div>
+                )}
+              </div>
+
               <div className="flex items-center gap-3 text-xs text-[#7A6F6B] dark:text-[#8E8683]">
                 <div className="h-px flex-1 bg-[#E5DCD9] dark:bg-[#2A2D37]" />
                 <span>{lang === 'ar' ? 'أو الدخول ببيانات الحساب المعتمدة' : 'or sign in with provisioned credentials'}</span>
@@ -942,7 +1044,7 @@ export function LoginPanel({
                   type="submit"
                   disabled={loading}
                   data-testid="login-submit-btn"
-                  className="flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#111318] px-4 py-2.5 text-sm font-bold text-[#DFBE70] transition-colors hover:bg-[#242934] disabled:opacity-60"
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#111318] px-4 py-2.5 text-sm font-bold text-[#9CC8FF] transition-colors hover:bg-[#242934] disabled:opacity-60"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>
@@ -1166,7 +1268,7 @@ export function LoginPanel({
                     <div className="text-[10px] font-bold text-[#6B7280] dark:text-[#9CA3AF]">
                       {lang === 'ar' ? zone.titleAr : zone.titleEn}
                     </div>
-                    <div className="font-num mt-0.5 text-xs font-extrabold text-[#9A7828] dark:text-[#DFBE70]">
+                    <div className="font-num mt-0.5 text-xs font-extrabold text-[#0B2A5B] dark:text-[#9CC8FF]">
                       {formatZoneRateDisplay(zone, lang)}
                     </div>
                   </div>
@@ -1194,7 +1296,7 @@ export function LoginPanel({
                     </a>
                     <a
                       href={`tel:${BRAND_CONFIG.phoneTel}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8A24A] bg-white px-3 py-1.5 text-xs font-bold text-[#111318] hover:bg-[#C8A24A]/10 dark:bg-[#111318] dark:text-[#DFBE70]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1677FF] bg-white px-3 py-1.5 text-xs font-bold text-[#111318] hover:bg-[#1677FF]/10 dark:bg-[#111318] dark:text-[#9CC8FF]"
                     >
                       <Phone className="h-3.5 w-3.5" />
                       <span dir="ltr">{BRAND_CONFIG.phoneDisplay}</span>
@@ -1347,7 +1449,7 @@ export function LoginPanel({
                       required
                       checked={merchantForm.consentAccepted}
                       onChange={(e) => setMerchantForm((p) => ({ ...p, consentAccepted: e.target.checked }))}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#C8A24A]"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#1677FF]"
                     />
                     <span className="leading-relaxed text-[#374151] dark:text-[#D1D5DB]">
                       {lang === 'ar'

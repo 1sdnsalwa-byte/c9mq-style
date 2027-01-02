@@ -4,6 +4,7 @@ import { requireAuth, requirePermission, type AuthRequest } from '../middleware/
 import { requireCsrf } from '../middleware/security.ts';
 import { DomainHttpError } from '../db/operations.ts';
 import {
+  createPublicOrderRequest,
   createSalesRepAccount,
   listTeamMembersWithPolicy,
   registerPublicMerchant,
@@ -132,6 +133,44 @@ export function createTeamAndPublicRouter(): express.Router {
       });
     } catch (err) {
       sendError(res, err, 'Failed to submit registration');
+    }
+  });
+
+
+  // Public order request recorded by Layla assistant (rate-limited + honeypot)
+  router.post('/public/order-request', async (req: AuthRequest, res) => {
+    try {
+      const rateLimit = await consumeRateLimit({
+        scope: 'public-order:ip',
+        key: req.ip || 'unknown',
+        windowSeconds: PUBLIC_RATE_LIMIT_WINDOW_SECS,
+        maxRequests: PUBLIC_RATE_LIMIT_MAX,
+      });
+      if (!rateLimit.allowed) {
+        res.status(429).json({ error: 'Too many requests.', errorAr: 'طلبات كثيرة، حاول بعد قليل.' });
+        return;
+      }
+      const parsed = z.object({
+        store: z.string().trim().min(2).max(200),
+        phone: z.string().trim().min(7).max(40),
+        destination: z.string().trim().min(2).max(160),
+        codAmount: z.string().trim().max(40).optional(),
+        notes: z.string().trim().max(1200).optional(),
+        consentAccepted: z.literal(true),
+        websiteUrlConfirm: z.string().max(200).optional(),
+      }).strict().safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Check order details.', errorAr: 'تأكد من بيانات الطلب.' });
+        return;
+      }
+      if (parsed.data.websiteUrlConfirm?.trim()) {
+        res.json({ ok: true, referenceCode: 'ORD-SUBMITTED' });
+        return;
+      }
+      const out = await createPublicOrderRequest(parsed.data);
+      res.status(201).json({ ok: true, ...out });
+    } catch (err) {
+      sendError(res, err, 'Failed to record order request');
     }
   });
 

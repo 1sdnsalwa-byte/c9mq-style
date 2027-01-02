@@ -7,10 +7,10 @@
     --font-en: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
     --font-num: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    --brand-charcoal: #111318;
-    --brand-gold: #C8A24A;
-    --brand-gold-light: #DFBE70;
-    --brand-gold-dark: #9A7828;
+    --brand-charcoal: #0B2A5B;
+    --brand-gold: #1677FF;
+    --brand-gold-light: #4DA3FF;
+    --brand-gold-dark: #0B2A5B;
     --brand-wa: #1FA855;
     --surface-canvas: #F7F7F5;
     --surface-card: #FFFFFF;
@@ -58,7 +58,7 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Sporty Red Delivery Car Animations */
+/* MAKANK animated car & brand motion */
 @keyframes fdlCarEnter {
   0% {
     opacity: 0;
@@ -142,7 +142,7 @@
   position: absolute;
   height: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, transparent, rgba(223, 190, 112, 0.85), rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(77, 163, 255, 0.9), rgba(255, 255, 255, 0.4), transparent);
   will-change: transform, opacity;
   animation: fdlSpeedStreak 1.5s linear infinite;
 }
@@ -243,17 +243,17 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(200, 162, 74, 0.22), transparent);
+  background: linear-gradient(90deg, transparent, rgba(22, 119, 255, 0.22), transparent);
 }
 
 .dark .c9mq-route-line {
-  background: linear-gradient(90deg, transparent, rgba(223, 190, 112, 0.16), transparent);
+  background: linear-gradient(90deg, transparent, rgba(77, 163, 255, 0.16), transparent);
 }
 
 .c9mq-route-line-dashed {
   background: repeating-linear-gradient(
     90deg,
-    rgba(200, 162, 74, 0.18) 0 12px,
+    rgba(22, 119, 255, 0.18) 0 12px,
     transparent 12px 28px
   );
 }
@@ -261,7 +261,7 @@
 .dark .c9mq-route-line-dashed {
   background: repeating-linear-gradient(
     90deg,
-    rgba(223, 190, 112, 0.14) 0 12px,
+    rgba(77, 163, 255, 0.14) 0 12px,
     transparent 12px 28px
   );
 }
@@ -289,20 +289,50 @@
 .c9mq-bubble {
   position: absolute;
   border-radius: 9999px;
-  border: 1px solid rgba(200, 162, 74, 0.2);
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(200, 162, 74, 0.05));
+  border: 1px solid rgba(22, 119, 255, 0.2);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(22, 119, 255, 0.05));
   will-change: transform, opacity;
   animation: c9mqBubbleDrift 22s ease-in infinite;
 }
 
 .dark .c9mq-bubble {
-  border-color: rgba(223, 190, 112, 0.18);
-  background: radial-gradient(circle at 30% 30%, rgba(223, 190, 112, 0.14), rgba(14, 16, 20, 0.05));
+  border-color: rgba(77, 163, 255, 0.18);
+  background: radial-gradient(circle at 30% 30%, rgba(77, 163, 255, 0.14), rgba(14, 16, 20, 0.05));
 }
 
 .c9mq-ambient-backdrop.c9mq-paused * {
   animation-play-state: paused !important;
 }
+
+
+/* MAKANK hero flourishes */
+@keyframes makankFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.makank-float { animation: makankFloat 4.5s ease-in-out infinite; will-change: transform; }
+
+@keyframes makankShine {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+.makank-shine-text {
+  background: linear-gradient(100deg, #ffffff 35%, #9CC8FF 50%, #ffffff 65%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: makankShine 5s linear infinite;
+}
+
+@keyframes makankTicker {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.makank-ticker-track { animation: makankTicker 26s linear infinite; will-change: transform; }
+
+.makank-card-hover { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+.makank-card-hover:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(11,42,91,.16); }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -324,6 +354,9 @@
   .c9mq-vehicle-rtl,
   .c9mq-float-item,
   .c9mq-bubble,
+  .makank-float,
+  .makank-shine-text,
+  .makank-ticker-track,
   .c9mq-ambient-backdrop * {
     animation: none !important;
     transition: none !important;
