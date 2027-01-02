@@ -17,12 +17,14 @@ async function ensureTable(): Promise<void> {
       name VARCHAR(255) NOT NULL,
       phone VARCHAR(32) NOT NULL,
       area VARCHAR(120) NOT NULL DEFAULT 'ما محددة',
+      business VARCHAR(255) NOT NULL DEFAULT '',
       contacted BOOLEAN NOT NULL DEFAULT FALSE,
       contacted_at TIMESTAMPTZ,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (owner_user_id, phone)
     )`);
+  await pool.query(`ALTER TABLE owner_private_merchants ADD COLUMN IF NOT EXISTS business VARCHAR(255) NOT NULL DEFAULT ''`);
   tableEnsured = true;
 }
 
@@ -53,7 +55,7 @@ export function createOwnerMerchantsRouter(): Router {
     try {
       await ensureTable();
       const { rows } = await pool.query(
-        `SELECT id, name, phone, area, contacted, contacted_at
+        `SELECT id, name, phone, area, business, contacted, contacted_at
            FROM owner_private_merchants
           WHERE owner_user_id = $1
           ORDER BY area, name`,
@@ -73,28 +75,29 @@ export function createOwnerMerchantsRouter(): Router {
         res.status(400).json({ error: 'merchants array required (1-5000).' });
         return;
       }
-      const best = new Map<string, { name: string; area: string }>();
+      const best = new Map<string, { name: string; area: string; business: string }>();
       let invalid = 0;
       for (const item of list) {
         const phone = normalizeUaePhone(item?.phone ?? item?.p);
         if (!phone) { invalid += 1; continue; }
         const name = String(item?.name ?? item?.n ?? '').trim().slice(0, 255) || 'بدون اسم';
         const area = String(item?.area ?? item?.a ?? '').trim().slice(0, 120) || 'ما محددة';
+        const business = String(item?.business ?? item?.b ?? '').trim().slice(0, 255);
         const cur = best.get(phone);
-        const score = (x: { name: string; area: string }) =>
-          (x.area !== 'ما محددة' ? 1000 : 0) + x.name.length;
-        if (!cur || score({ name, area }) > score(cur)) best.set(phone, { name, area });
+        const score = (x: { name: string; area: string; business: string }) =>
+          (x.area !== 'ما محددة' ? 1000 : 0) + (x.business ? 500 : 0) + x.name.length;
+        if (!cur || score({ name, area, business }) > score(cur)) best.set(phone, { name, area, business });
       }
       let inserted = 0;
       let updated = 0;
       for (const [phone, v] of best) {
         const r = await pool.query(
-          `INSERT INTO owner_private_merchants (owner_user_id, name, phone, area)
-           VALUES ($1, $2, $3, $4)
+          `INSERT INTO owner_private_merchants (owner_user_id, name, phone, area, business)
+           VALUES ($1, $2, $3, $4, $5)
            ON CONFLICT (owner_user_id, phone)
-           DO UPDATE SET name = EXCLUDED.name, area = EXCLUDED.area, updated_at = NOW()
+           DO UPDATE SET name = EXCLUDED.name, area = EXCLUDED.area, business = CASE WHEN EXCLUDED.business <> '' THEN EXCLUDED.business ELSE owner_private_merchants.business END, updated_at = NOW()
            RETURNING (xmax = 0) AS is_insert`,
-          [req.authUser!.id, v.name, phone, v.area],
+          [req.authUser!.id, v.name, phone, v.area, v.business],
         );
         if (r.rows[0]?.is_insert) inserted += 1; else updated += 1;
       }

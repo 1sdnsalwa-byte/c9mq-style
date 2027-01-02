@@ -8,10 +8,11 @@ interface PrivateMerchant {
   name: string;
   phone: string;
   area: string;
+  business?: string;
   contacted: boolean;
 }
 
-function parseImportText(text: string): Array<{ name: string; phone: string; area: string }> {
+function parseImportText(text: string): Array<{ name: string; phone: string; area: string; business: string }> {
   const trimmed = text.trim();
   // Original HTML file: const D=[{"n":..,"p":..,"a":..}]
   const htmlMatch = trimmed.match(/const D=(\[[\s\S]*?\]);/);
@@ -22,16 +23,17 @@ function parseImportText(text: string): Array<{ name: string; phone: string; are
       name: String(r.name ?? r.n ?? ''),
       phone: String(r.phone ?? r.p ?? ''),
       area: String(r.area ?? r.a ?? 'ما محددة'),
+      business: String(r.business ?? r.b ?? ''),
     }));
   }
-  // CSV: name,phone,area
+  // CSV: name,phone,area,business
   return trimmed
     .split(/\r?\n/)
     .slice(1)
     .filter(Boolean)
     .map((line) => {
-      const [name = '', phone = '', area = 'ما محددة'] = line.split(',');
-      return { name: name.trim(), phone: phone.trim(), area: area.trim() };
+      const [name = '', phone = '', area = 'ما محددة', business = ''] = line.split(',');
+      return { name: name.trim(), phone: phone.trim(), area: area.trim(), business: business.trim() };
     });
 }
 
@@ -66,7 +68,7 @@ export function OwnerMerchantsTab({ lang }: { lang: Lang }) {
   const filtered = merchants.filter((m) => {
     if (area !== 'all' && m.area !== area) return false;
     const q = query.trim();
-    return !q || m.name.includes(q) || m.phone.includes(q.replace(/\D/g, '') || q);
+    return !q || m.name.includes(q) || (m.business ?? '').includes(q) || m.phone.includes(q.replace(/\D/g, '') || q);
   });
   const contactedCount = merchants.filter((m) => m.contacted).length;
 
@@ -199,6 +201,7 @@ export function OwnerMerchantsTab({ lang }: { lang: Lang }) {
                 <div className="mt-1 inline-block rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-[#1677FF]">
                   {m.area}
                 </div>
+                {m.business && <div className="mt-1 text-sm text-slate-600">{m.business}</div>}
                 <div className="mt-3 flex gap-2">
                   <a
                     href={`https://wa.me/971${m.phone.slice(1)}`}
