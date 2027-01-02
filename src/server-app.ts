@@ -19,6 +19,7 @@ import firebaseConfig from '../firebase-applet-config.json' with { type: 'json' 
 import { getLiveFirebaseAuthorizedDomains } from './lib/firebase-domains-sync.ts';
 import { maskEmail } from './lib/privacy.ts';
 import { createMerchantsRouter } from './routes/merchants.ts';
+import { createOwnerMerchantsRouter } from './routes/owner-merchants.ts';
 import { createTeamAndPublicRouter } from './routes/team-public.ts';
 import { createAuthTokensRouter } from './routes/auth-tokens.ts';
 import { createTeamActivityAndMfaRouter } from './routes/team-activity.ts';
@@ -423,8 +424,10 @@ export function createApiApp(): express.Express {
 
   // Allow up to 1.5MB strictly for CSV/XLSX merchant import batches; keep 64kb limit elsewhere
   app.use('/api/merchants/import', express.json({ limit: '1536kb' }));
+  app.use('/api/owner/merchants/import', express.json({ limit: '1536kb' }));
   app.use((req, res, next) => {
     if (req.path.startsWith('/api/merchants/import')) return next();
+    if (req.path.startsWith('/api/owner/merchants/import')) return next();
     return express.json({ limit: '64kb' })(req, res, next);
   });
   app.use(express.urlencoded({ extended: false, limit: '32kb' }));
@@ -453,6 +456,7 @@ export function createApiApp(): express.Express {
   // Apply strict trusted-origin CORS and no-store caching to all /api routes
   app.use('/api', corsTrustedOrigin, noStoreApiCache);
   app.use('/api', createMerchantsRouter());
+  app.use('/api', createOwnerMerchantsRouter());
   app.use('/api', createTeamAndPublicRouter());
   app.use('/api', createAuthTokensRouter());
   app.use('/api', createTeamActivityAndMfaRouter(setSessionCookie, toPublicUserDto, issueCsrfToken));

@@ -45,6 +45,7 @@ import { DeliveryAmbientBackdrop } from './components/DeliveryAmbientBackdrop';
 import { BrandLogo } from './components/platform/BrandLogo';
 import { BiDashboardTab } from './components/platform/BiDashboardTab';
 import { MerchantsTab } from './components/platform/MerchantsTab';
+import { OwnerMerchantsTab } from './components/platform/OwnerMerchantsTab';
 import { CrmPipelineTab } from './components/platform/CrmPipelineTab';
 import { DiscoveryTab } from './components/platform/DiscoveryTab';
 import { AssistantTab } from './components/platform/AssistantTab';
@@ -67,6 +68,7 @@ type MainTabKey =
   | 'academy'
   | 'brandkit'
   | 'merchants'
+  | 'my_merchants'
   | 'crm'
   | 'discovery'
   | 'assistant'
@@ -88,6 +90,7 @@ const VALID_MAIN_TABS = new Set<MainTabKey>([
   'academy',
   'brandkit',
   'merchants',
+  'my_merchants',
   'crm',
   'discovery',
   'assistant',
@@ -324,6 +327,9 @@ export default function App() {
       items: [
         { key: 'bi', label: t.navBi, icon: LayoutDashboard },
         { key: 'merchants', label: t.navMerchants, icon: Users },
+        ...(authUser?.roleCode === 'owner'
+          ? [{ key: 'my_merchants' as const, label: lang === 'ar' ? 'صفحتي الشخصية' : 'My Private Page', icon: ShieldCheck }]
+          : []),
         { key: 'crm', label: t.navCrm, icon: Kanban },
         { key: 'discovery', label: t.navDiscovery, icon: Compass },
         { key: 'map', label: t.navMap, icon: MapPin },
@@ -685,6 +691,9 @@ export default function App() {
           {effectiveTab === 'academy' && <SalesAcademyTab lang={lang} />}
           {effectiveTab === 'brandkit' && <BrandKitTab lang={lang} />}
           {effectiveTab === 'merchants' && <MerchantsTab lang={lang} onChanged={() => void refreshBadge()} />}
+          {effectiveTab === 'my_merchants' && authUser.roleCode === 'owner' && (
+            <OwnerMerchantsTab lang={lang} />
+          )}
           {effectiveTab === 'crm' && <CrmPipelineTab lang={lang} onChanged={() => void refreshBadge()} />}
           {effectiveTab === 'discovery' && <DiscoveryTab lang={lang} onChanged={() => void refreshBadge()} />}
           {effectiveTab === 'assistant' && <AssistantTab lang={lang} />}
